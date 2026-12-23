@@ -33,11 +33,6 @@ python3 -m venv lst_env && source lst_env/bin/activate
 pip install lst-ai
 ```
 
-While 2.0.0 is in its release-candidate phase, pip needs to be told that a
-pre-release is acceptable: `pip install --pre lst-ai` (or pin it explicitly,
-`pip install lst-ai==2.0.0rc1`). Once the final 2.0.0 is published, the plain command
-above is all there is.
-
 The model bundle and atlas are downloaded automatically on first run; they land next to
 the installed `lst_ai` package when that directory is writable (any venv install), and
 fall back to `~/.cache/lst_ai` when it is not. Set `LST_AI_DATA_DIR` to override the
@@ -173,7 +168,7 @@ docker pull jqmcginnis/lst-ai:v2.0.0-cpu    # CPU flavour
 ```
 
 `latest` and `latest-cpu` track the newest stable release. Pre-releases are published
-only under their explicit tag (e.g. `v2.0.0rc1`, `v2.0.0rc1-cpu`) and never move
+only under their explicit tag (e.g. `v2.1.0rc1`, `v2.1.0rc1-cpu`) and never move
 `latest`, so a plain `docker pull jqmcginnis/lst-ai` cannot land on a candidate. The
 legacy `jqmcginnis/lst-ai_cpu` repository and the v1.x tags remain for the old
 TensorFlow-based images.
