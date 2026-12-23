@@ -26,7 +26,7 @@ jobs:
         # One Apple Silicon leg: macOS has no CI-tested end-to-end run, but this at
         # least guarantees the package and the network construct there continuously.
         include:
-          - os: macos-14
+          - os: macos-15
             python-version: "3.12"
     steps:
       - uses: actions/checkout@v4
