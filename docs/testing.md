@@ -149,7 +149,7 @@ pip install -e .
 For a GPU box, install the CUDA build of torch first, matching your driver:
 
 ```bash
-pip install --index-url https://download.pytorch.org/whl/cu126 torch
+pip install --index-url https://download.pytorch.org/whl/cu126 torch torchvision
 ```
 
 ### B2. Run the unit tests

@@ -26,7 +26,7 @@ jobs:
         # One Apple Silicon leg: macOS has no CI-tested end-to-end run, but this at
         # least guarantees the package and the network construct there continuously.
         include:
-          - os: macos-14
+          - os: macos-15
             python-version: "3.12"
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +91,7 @@ jobs:
       - name: Install (with the onnx extra, which these tests need)
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install onnx numpy scipy scikit-image nibabel pytest
+          pip install onnx numpy scipy scikit-image nibabel pytest brainles_hd_bet
       - name: Weights load bit-for-bit, and the released .pt export reproduces them
         run: pytest tests -q -m needs_weights
 
