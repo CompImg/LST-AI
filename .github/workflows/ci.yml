@@ -91,7 +91,7 @@ jobs:
       - name: Install (with the onnx extra, which these tests need)
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install onnx numpy scipy scikit-image nibabel pytest
+          pip install onnx numpy scipy scikit-image nibabel pytest brainles_hd_bet
       - name: Weights load bit-for-bit, and the released .pt export reproduces them
         run: pytest tests -q -m needs_weights
 

@@ -46,12 +46,16 @@ be set up by hand.
 The `torch` wheels on PyPI now target CUDA 13, which needs an R580+ driver; on an older
 driver (anything reporting CUDA ≤ 12.8 in `nvidia-smi`) the install succeeds but
 `torch.cuda.is_available()` is `False`, so every GPU run fails at startup ("driver too
-old") and only `--device cpu` works. Install torch from the index matching your driver
-*before* installing `lst-ai`, e.g.:
+old") and only `--device cpu` works. Install torch **and torchvision** from the index
+matching your driver *before* installing `lst-ai`, e.g.:
 
 ```bash
-pip install --index-url https://download.pytorch.org/whl/cu126 torch
+pip install --index-url https://download.pytorch.org/whl/cu126 torch torchvision
 ```
+
+Both are needed: installed alone, the cu126 torch is paired with a CUDA 13 torchvision
+from PyPI, and lesion annotation (FastSurfer) then fails with
+`operator torchvision::nms does not exist`.
 
 The GPU Docker image is pinned to cu126 and does not have this problem.
 </details>

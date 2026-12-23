@@ -1,6 +1,30 @@
+import contextlib
+import functools
 import os
 import nibabel as nib
 import numpy as np
+
+
+@contextlib.contextmanager
+def _legacy_torch_load():
+    """
+    Lets ``brainles_hd_bet`` load its own checkpoints on current PyTorch.
+
+    Its five ``.model`` files predate PyTorch's zipfile format, and ``run_hd_bet`` loads
+    them with a bare ``torch.load``. Since PyTorch 2.6 that defaults to
+    ``weights_only=True``, and from 2.16 the safe loader rejects legacy-format files
+    outright (``UnpicklingError``), so skull stripping fails on a fresh install. The files
+    ship inside the installed ``brainles_hd_bet`` package, so they are exactly as trusted
+    as its code; restore the old default for the duration of the call only.
+    """
+    import torch
+
+    original = torch.load
+    torch.load = functools.partial(original, weights_only=False)
+    try:
+        yield
+    finally:
+        torch.load = original
 
 
 def run_hdbet(input_image, output_image, device, mode="accurate"):
@@ -35,16 +59,17 @@ def run_hdbet(input_image, output_image, device, mode="accurate"):
     assert mode in ["accurate", "fast"], 'Unknown HD-BET mode. Choose "accurate" or "fast".'
 
     on_cpu = "cpu" in str(device).lower()
-    run_hd_bet(
-        mri_fnames=[str(input_image)],
-        output_fnames=[str(output_image)],
-        mode=mode,
-        device="cpu" if on_cpu else int(device),
-        postprocess=False,
-        do_tta=(mode == "accurate") and not on_cpu,   # TTA on CPU is prohibitively slow
-        keep_mask=True,
-        overwrite=True,
-    )
+    with _legacy_torch_load():
+        run_hd_bet(
+            mri_fnames=[str(input_image)],
+            output_fnames=[str(output_image)],
+            mode=mode,
+            device="cpu" if on_cpu else int(device),
+            postprocess=False,
+            do_tta=(mode == "accurate") and not on_cpu,   # TTA on CPU is prohibitively slow
+            keep_mask=True,
+            overwrite=True,
+        )
 
     # HD-BET v1 writes the mask as <output>_mask.nii.gz; the pipeline expects
     # <output>_bet.nii.gz (the v2 name). Normalise so callers need not care.
